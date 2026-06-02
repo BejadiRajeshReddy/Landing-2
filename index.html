@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>InvestIQ — AI-powered NSE & BSE equity research workspace</title>
+<meta name="description" content="15 years of NSE & BSE data. 11 AI research agents. One workspace. Audit-grade data lineage from raw filings to investment thesis." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --brand: #4f46e5;        /* indigo-600 */
+    --brand-dark: #4338ca;
+    --ink: #0f172a;          /* slate-900 */
+    --muted: #475569;        /* slate-600 */
+    --line: #e2e8f0;         /* slate-200 */
+    --bg-soft: #f8fafc;      /* slate-50 */
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .container-x { max-width: 1200px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(15,23,42,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,23,42,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .ring-brand { box-shadow: 0 0 0 4px rgba(79,70,229,0.12); }
+  .tab-active { background: white; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px var(--line); }
+  .badge-dot::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: #10b981; margin-right: 6px; vertical-align: middle; }
+  .gradient-text { background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform .15s ease; }
+  .marquee { display: flex; gap: 3rem; animation: marquee 30s linear infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .stat-num { font-feature-settings: "tnum"; }
+  .card-hover { transition: transform .15s ease, box-shadow .15s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px rgba(15,23,42,0.15); }
+</style>
+</head>
+<body class="bg-white">
+
+<!-- ──────────────────────── STICKY NAV (PRD §6.1) ──────────────────────── -->
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/85 backdrop-blur">
+  <div class="container-x flex h-14 items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <span class="flex h-7 w-7 items-center justify-center rounded-lg" style="background:var(--brand)">
+        <i data-lucide="bar-chart-2" class="h-4 w-4 text-white"></i>
+      </span>
+      <span class="text-sm font-bold tracking-tight">InvestIQ</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-slate-600">
+      <a href="#product" class="hover:text-slate-900">Product</a>
+      <a href="#data" class="hover:text-slate-900">Data Coverage</a>
+      <a href="#agents" class="hover:text-slate-900">AI Agents</a>
+      <a href="#pricing" class="hover:text-slate-900">Pricing</a>
+      <a href="#" class="hover:text-slate-900">Docs</a>
+      <a href="#" class="hover:text-slate-900">Blog</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="#" class="hidden sm:inline-flex items-center px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900">Sign in</a>
+      <a href="#" class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-sm font-semibold text-white" style="background:var(--brand)">
+        Start free trial <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ──────────────────────── HERO (PRD §6.2) ──────────────────────── -->
+<section class="relative overflow-hidden border-b border-slate-200">
+  <div class="absolute inset-0 grid-bg opacity-60"></div>
+  <div class="absolute inset-x-0 top-0 h-[600px] bg-gradient-to-b from-indigo-50/70 to-transparent pointer-events-none"></div>
+  <div class="container-x relative pt-20 pb-24">
+    <div class="flex justify-center mb-6">
+      <span class="badge-dot inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-sm">
+        Now ingesting 60 quarters × 2,500+ companies
+      </span>
+    </div>
+    <h1 class="text-center text-5xl sm:text-6xl font-bold tracking-tight leading-[1.05]">
+      15 years of <span class="gradient-text">NSE & BSE</span> data.<br/>
+      11 research agents. One workspace.
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-center text-lg text-slate-600 leading-relaxed">
+      InvestIQ ingests every Indian listed company's filings — quarterly results, annual reports, concalls,
+      governance, shareholding, announcements — and layers AI agents on top so analysts spend their time
+      forming a view, not collecting data.
+    </p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="#" class="inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold text-white ring-brand" style="background:var(--brand)">
+        Start free 14-day trial <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+      <a href="#" class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+        <i data-lucide="play-circle" class="h-4 w-4"></i> Book a 20-min demo
+      </a>
+    </div>
+    <!-- trust strip -->
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-500">
+      <span class="flex items-center gap-1.5"><i data-lucide="database" class="h-3.5 w-3.5"></i> 60 quarters × 2,500+ companies</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="h-3.5 w-3.5"></i> 15-year audited data lineage (Bronze → Silver → Gold)</span>
+      <span class="flex items-center gap-1.5"><i data-lucide="scale" class="h-3.5 w-3.5"></i> SEBI-aware. No advisory. No execution.</span>
+    </div>
+
+    <!-- mock product screenshot -->
+    <div class="mt-16 mx-auto max-w-5xl">
+      <div class="rounded-xl border border-slate-200 bg-white shadow-2xl shadow-indigo-100 overflow-hidden">
+        <div class="flex items-center gap-1.5 border-b border-slate-200 px-3 py-2 bg-slate-50">
+          <span class="h-2.5 w-2.5 rounded-full bg-red-400"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-yellow-400"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-green-400"></span>
+          <span class="ml-3 text-[11px] text-slate-500 font-mono">investiq.in/companies/RELIANCE</span>
+        </div>
+        <div class="grid grid-cols-12 min-h-[380px]">
+          <!-- sidebar mock -->
+          <aside class="col-span-2 border-r border-slate-200 bg-slate-50 p-3 hidden md:block">
+            <div class="text-[9px] uppercase tracking-widest text-slate-400 mb-2">Core</div>
+            <div class="space-y-1 mb-4">
+              <div class="flex items-center gap-2 px-2 py-1.5 rounded text-[11px] text-slate-600"><i data-lucide="layout-dashboard" class="h-3 w-3"></i> Dashboard</div>
+              <div class="flex items-center gap-2 px-2 py-1.5 rounded text-[11px] font-medium" style="background:rgba(79,70,229,0.08); color:var(--brand)"><i data-lucide="building-2" class="h-3 w-3"></i> Companies</div>
+            </div>
+            <div class="text-[9px] uppercase tracking-widest text-slate-400 mb-2">Market Data</div>
+            <div class="space-y-1 mb-4">
+              <div class="flex items-center gap-2 px-2 py-1.5 text-[11px] text-slate-600"><i data-lucide="database" class="h-3 w-3"></i> Market Data</div>
+              <div class="flex items-center gap-2 px-2 py-1.5 text-[11px] text-slate-600"><i data-lucide="phone-call" class="h-3 w-3"></i> Concalls</div>
+              <div class="flex items-center gap-2 px-2 py-1.5 text-[11px] text-slate-600"><i data-lucide="trending-up" class="h-3 w-3"></i> Financials</div>
+            </div>
+          </aside>
+          <!-- main mock -->
+          <main class="col-span-12 md:col-span-10 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-xs text-slate-500">NSE · BSE</div>
+                <div class="text-lg font-bold">RELIANCE — Reliance Industries Ltd.</div>
+              </div>
+              <button class="inline-flex items-center gap-1 rounded-md text-xs px-3 py-1.5 text-white" style="background:var(--brand)">
+                <i data-lucide="sparkles" class="h-3 w-3"></i> Run Earnings Intelligence
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-3 mb-4">
+              <div class="rounded-lg border border-slate-200 p-3">
+                <div class="text-[10px] text-slate-500">Revenue (Q4FY25)</div>
+                <div class="text-base font-bold mt-1 stat-num">₹2.43L Cr</div>
+                <div class="text-[10px] text-emerald-600 mt-0.5">▲ 9.2% YoY</div>
+              </div>
+              <div class="rounded-lg border border-slate-200 p-3">
+                <div class="text-[10px] text-slate-500">EBITDA Margin</div>
+                <div class="text-base font-bold mt-1 stat-num">17.4%</div>
+                <div class="text-[10px] text-emerald-600 mt-0.5">▲ 80 bps</div>
+              </div>
+              <div class="rounded-lg border border-slate-200 p-3">
+                <div class="text-[10px] text-slate-500">Mgmt. Credibility</div>
+                <div class="text-base font-bold mt-1 stat-num">7.8 / 10</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">→ flat</div>
+              </div>
+              <div class="rounded-lg border border-slate-200 p-3">
+                <div class="text-[10px] text-slate-500">Concalls indexed</div>
+                <div class="text-base font-bold mt-1 stat-num">60</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">FY11 → FY25</div>
+              </div>
+            </div>
+            <!-- sparkline mock -->
+            <div class="rounded-lg border border-slate-200 p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-xs font-medium text-slate-700">Quarterly Revenue — last 60 quarters</div>
+                <div class="text-[10px] text-slate-400">Source: yfinance + BSE XBRL</div>
+              </div>
+              <svg viewBox="0 0 800 120" class="w-full h-24" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,100 L20,95 L40,90 L60,92 L80,85 L100,80 L120,82 L140,78 L160,72 L180,75 L200,68 L220,70 L240,62 L260,65 L280,58 L300,55 L320,60 L340,50 L360,45 L380,52 L400,42 L420,40 L440,35 L460,38 L480,30 L500,32 L520,25 L540,28 L560,22 L580,18 L600,25 L620,20 L640,15 L660,18 L680,12 L700,15 L720,10 L740,12 L760,8 L780,10 L800,5 L800,120 L0,120 Z" fill="url(#g1)"/>
+                <path d="M0,100 L20,95 L40,90 L60,92 L80,85 L100,80 L120,82 L140,78 L160,72 L180,75 L200,68 L220,70 L240,62 L260,65 L280,58 L300,55 L320,60 L340,50 L360,45 L380,52 L400,42 L420,40 L440,35 L460,38 L480,30 L500,32 L520,25 L540,28 L560,22 L580,18 L600,25 L620,20 L640,15 L660,18 L680,12 L700,15 L720,10 L740,12 L760,8 L780,10 L800,5" fill="none" stroke="#4f46e5" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── WHY INVESTIQ (PRD §6.3) ──────────────────────── -->
+<section id="product" class="py-20 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Why InvestIQ</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Built for analysts who actually read filings.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-xl border border-slate-200 p-6 card-hover">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 mb-4">
+          <i data-lucide="shield-check" class="h-5 w-5" style="color:var(--brand)"></i>
+        </div>
+        <h3 class="font-semibold text-lg mb-2">Data you can audit.</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Every figure traces back to a source file (BSE/NSE/yfinance), an ingestion timestamp, and a parse confidence flag. No black boxes.</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-6 card-hover">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 mb-4">
+          <i data-lucide="quote" class="h-5 w-5" style="color:var(--brand)"></i>
+        </div>
+        <h3 class="font-semibold text-lg mb-2">Agents that cite their sources.</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Our 11 LangGraph research agents never fabricate financials. Missing data is returned as <code class="bg-slate-100 px-1 rounded text-[11px]">null</code> with a reason — never guessed.</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 p-6 card-hover">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 mb-4">
+          <i data-lucide="flag" class="h-5 w-5" style="color:var(--brand)"></i>
+        </div>
+        <h3 class="font-semibold text-lg mb-2">Built for the Indian market.</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">XBRL parsing, INR-native, FY/Q quarter logic, regulator-aware (SEBI / MCA / RBI macro feeds). Not a US tool with India bolted on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── DATA COVERAGE (PRD §6.4) ──────────────────────── -->
+<section id="data" class="py-20 bg-slate-50 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Data coverage</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Every filing, every quarter, going back 15 years.</h2>
+      <p class="mt-3 text-slate-600">All ingested through a Bronze → Silver → Gold medallion pipeline with full provenance.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="rounded-xl bg-white border border-slate-200 p-6">
+        <div class="text-3xl font-bold stat-num">2,500<span class="text-slate-400">+</span></div>
+        <div class="text-sm text-slate-600 mt-1">Listed companies tracked</div>
+        <div class="text-[11px] text-slate-400 mt-3 font-mono">nse_equity_list · bse_scrip</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-6">
+        <div class="text-3xl font-bold stat-num">60</div>
+        <div class="text-sm text-slate-600 mt-1">Quarters of P&L, BS, CF</div>
+        <div class="text-[11px] text-slate-400 mt-3 font-mono">yfinance + BSE XBRL hybrid</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-6">
+        <div class="text-3xl font-bold stat-num">15</div>
+        <div class="text-sm text-slate-600 mt-1">Years of annual reports</div>
+        <div class="text-[11px] text-slate-400 mt-3 font-mono">bse_xbrl_details Flag=7</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-6">
+        <div class="text-3xl font-bold stat-num">150K<span class="text-slate-400">+</span></div>
+        <div class="text-sm text-slate-600 mt-1">Corporate announcements</div>
+        <div class="text-[11px] text-slate-400 mt-3 font-mono">BSE EFTS · NSE filings</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-6">
+        <div class="text-3xl font-bold stat-num">6</div>
+        <div class="text-sm text-slate-600 mt-1">Macro indicators auto-refreshed</div>
+        <div class="text-[11px] text-slate-400 mt-3 font-mono">MOSPI · IBEF · RBI</div>
+      </div>
+      <div class="rounded-xl bg-white border border-slate-200 p-6">
+        <div class="text-3xl font-bold stat-num">11</div>
+        <div class="text-sm text-slate-600 mt-1">AI research agents</div>
+        <div class="text-[11px] text-slate-400 mt-3 font-mono">agent-runtime/agents/</div>
+      </div>
+    </div>
+
+    <!-- source marquee -->
+    <div class="mt-12 overflow-hidden">
+      <p class="text-center text-xs uppercase tracking-widest text-slate-500 mb-4">Sources we ingest from</p>
+      <div class="marquee opacity-70">
+        <div class="flex items-center gap-12 text-slate-700 font-semibold">
+          <span>NSE</span><span>BSE</span><span>yfinance</span><span>Screener</span><span>MOSPI</span><span>IBEF</span><span>Economic Times</span><span>Moneycontrol</span><span>Mint</span><span>Business Standard</span>
+        </div>
+        <div class="flex items-center gap-12 text-slate-700 font-semibold">
+          <span>NSE</span><span>BSE</span><span>yfinance</span><span>Screener</span><span>MOSPI</span><span>IBEF</span><span>Economic Times</span><span>Moneycontrol</span><span>Mint</span><span>Business Standard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── FEATURE CATALOG (PRD §6.5) ──────────────────────── -->
+<section class="py-20 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Feature catalog</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Everything a research analyst needs, in one workspace.</h2>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- tab list -->
+      <aside class="lg:col-span-4">
+        <div class="space-y-6 lg:sticky lg:top-20">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-2 mb-2">Core</p>
+            <div class="space-y-1">
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="dashboard"><i data-lucide="layout-dashboard" class="h-4 w-4"></i> Dashboard</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="companies"><i data-lucide="building-2" class="h-4 w-4"></i> Companies</button>
+            </div>
+          </div>
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-2 mb-2">Market Data</p>
+            <div class="space-y-1">
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="market"><i data-lucide="database" class="h-4 w-4"></i> Market Data</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="concalls"><i data-lucide="phone-call" class="h-4 w-4"></i> Concall Library</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="financials"><i data-lucide="trending-up" class="h-4 w-4"></i> Financials</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="fundamentals"><i data-lucide="table-properties" class="h-4 w-4"></i> Fundamentals</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="unit"><i data-lucide="network" class="h-4 w-4"></i> Unit Economics</button>
+            </div>
+          </div>
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-2 mb-2">Research</p>
+            <div class="space-y-1">
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="transcripts"><i data-lucide="file-text" class="h-4 w-4"></i> Transcripts</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="questions"><i data-lucide="help-circle" class="h-4 w-4"></i> Question Engine</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="summaries"><i data-lucide="message-square" class="h-4 w-4"></i> Call Summaries</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="reports"><i data-lucide="file-bar-chart" class="h-4 w-4"></i> Research Reports</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="ingestion"><i data-lucide="upload" class="h-4 w-4"></i> Document Upload</button>
+              <button class="feat-tab w-full text-left flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-slate-600" data-tab="health"><i data-lucide="shield-alert" class="h-4 w-4"></i> Data Health</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- panel -->
+      <div class="lg:col-span-8">
+        <div id="feat-panel" class="rounded-2xl border border-slate-200 bg-white p-8 min-h-[460px]"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── DATA FLOW (PRD §6.6) ──────────────────────── -->
+<section class="py-20 bg-slate-900 text-white">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2 text-indigo-300">How the data flows</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Bronze → Silver → Gold. Replayable. Auditable.</h2>
+      <p class="mt-3 text-slate-400">Every stage is independently re-runnable. Re-ingestion never breaks downstream data.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+      <!-- Bronze -->
+      <div class="relative rounded-2xl bg-slate-800/60 border border-slate-700 p-6">
+        <div class="text-amber-400 text-xs font-mono mb-2">STAGE 1 · BRONZE</div>
+        <div class="font-bold text-lg mb-2">Raw files on disk</div>
+        <p class="text-sm text-slate-300 leading-relaxed">Scrape NSE / BSE / yfinance / news / macro. Files written exactly as fetched. Never modified.</p>
+        <div class="mt-4 text-[11px] font-mono text-slate-400 bg-slate-900/60 rounded p-2">data/raw/yfinance/...<br/>data/raw/bse_xbrl/...<br/>data/raw/concall/...</div>
+        <i data-lucide="arrow-right" class="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-600 bg-slate-900 rounded-full p-1"></i>
+      </div>
+      <!-- Silver -->
+      <div class="relative rounded-2xl bg-slate-800/60 border border-slate-700 p-6">
+        <div class="text-slate-300 text-xs font-mono mb-2">STAGE 2 · SILVER</div>
+        <div class="font-bold text-lg mb-2">PostgreSQL silver_* tables</div>
+        <p class="text-sm text-slate-300 leading-relaxed">Parse, validate, dedupe, upsert. <code class="bg-slate-900/60 px-1 rounded text-[11px]">DECIMAL</code> for money, never float. Confidence flag per row.</p>
+        <div class="mt-4 text-[11px] font-mono text-slate-400 bg-slate-900/60 rounded p-2">silver_financials<br/>silver_announcements<br/>silver_governance</div>
+        <i data-lucide="arrow-right" class="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-600 bg-slate-900 rounded-full p-1"></i>
+      </div>
+      <!-- Gold -->
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-700 p-6">
+        <div class="text-indigo-200 text-xs font-mono mb-2">STAGE 3 · GOLD</div>
+        <div class="font-bold text-lg mb-2">UI views + agent outputs</div>
+        <p class="text-sm text-indigo-50 leading-relaxed">Aggregated views the web app reads + AI agent outputs with model_version, confidence, generated_at.</p>
+        <div class="mt-4 text-[11px] font-mono text-indigo-100 bg-black/20 rounded p-2">gold_latest_financials<br/>gold_concall_library<br/>gold_agent_outputs</div>
+      </div>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-3 gap-4 max-w-4xl mx-auto text-sm">
+      <div class="flex gap-2"><i data-lucide="repeat" class="h-4 w-4 text-indigo-300 flex-shrink-0 mt-0.5"></i><span class="text-slate-300"><b class="text-white">Replayable.</b> Any stage can be re-run without breaking downstream.</span></div>
+      <div class="flex gap-2"><i data-lucide="file-search" class="h-4 w-4 text-indigo-300 flex-shrink-0 mt-0.5"></i><span class="text-slate-300"><b class="text-white">Auditable.</b> Every record stores source path + timestamp + confidence.</span></div>
+      <div class="flex gap-2"><i data-lucide="check-circle-2" class="h-4 w-4 text-indigo-300 flex-shrink-0 mt-0.5"></i><span class="text-slate-300"><b class="text-white">Validated.</b> DECIMAL for money. Dates parse. Tickers non-empty.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── AI AGENTS (PRD §6.7) ──────────────────────── -->
+<section id="agents" class="py-20 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">AI Agents</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">11 LangGraph agents. Every output cites its source.</h2>
+      <p class="mt-3 text-slate-600">Triggered from anywhere in the workspace. Outputs include confidence, model version, timestamp.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="agent-grid"></div>
+  </div>
+</section>
+
+<!-- ──────────────────────── DEMO VIDEO (PRD §6.8) ──────────────────────── -->
+<section class="py-20 bg-slate-50 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">See it in action</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">90 seconds, end-to-end.</h2>
+    </div>
+    <div class="max-w-4xl mx-auto rounded-2xl border border-slate-200 bg-white shadow-xl overflow-hidden">
+      <div class="aspect-video bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 flex items-center justify-center relative">
+        <button class="h-20 w-20 rounded-full bg-white/95 flex items-center justify-center shadow-2xl hover:scale-105 transition">
+          <i data-lucide="play" class="h-8 w-8 ml-1" style="color:var(--brand)"></i>
+        </button>
+        <div class="absolute bottom-6 left-6 right-6 flex flex-wrap gap-2">
+          <span class="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs text-white">1 · Search a company → 60Q financials trend</span>
+          <span class="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs text-white">2 · Run Earnings Intelligence</span>
+          <span class="rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs text-white">3 · 15-year Mgmt. Credibility history</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── USE CASES (PRD §6.9) ──────────────────────── -->
+<section class="py-20 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Use cases</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Three workflows. Hours saved per week.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-2xl border border-slate-200 p-7 card-hover">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 mb-4">
+          <i data-lucide="phone-call" class="h-5 w-5 text-emerald-600"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Pre-earnings call prep in 5 minutes.</h3>
+        <p class="text-sm text-slate-600 mb-4">Pre-Call Pack agent assembles KPIs to watch, prior-call commitments, and peer prints — every input cited.</p>
+        <ul class="text-xs text-slate-500 space-y-1.5">
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-emerald-600"></i> Pre-Call Pack agent</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-emerald-600"></i> Concall Library</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-emerald-600"></i> Question Engine</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-7 card-hover">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 mb-4">
+          <i data-lucide="filter" class="h-5 w-5" style="color:var(--brand)"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">Universe-wide screening for quality.</h3>
+        <p class="text-sm text-slate-600 mb-4">Rank all NSE/BSE companies on solvency, FCF, governance, and management credibility — in one query.</p>
+        <ul class="text-xs text-slate-500 space-y-1.5">
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-indigo-600"></i> Financial Health Screener</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-indigo-600"></i> Management Credibility ranking</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-indigo-600"></i> Mental Model Scorecard</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-7 card-hover">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 mb-4">
+          <i data-lucide="file-bar-chart" class="h-5 w-5 text-amber-600"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-2">One-page investment memo.</h3>
+        <p class="text-sm text-slate-600 mb-4">Company Deep Research → Report Generator → exportable PDF. Every line traceable to a silver row.</p>
+        <ul class="text-xs text-slate-500 space-y-1.5">
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-amber-600"></i> Company Deep Research</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-amber-600"></i> Report Generator</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-3 w-3 mt-0.5 text-amber-600"></i> PDF export</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── PRICING (PRD §6.10) ──────────────────────── -->
+<section id="pricing" class="py-20 bg-slate-50 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Pricing</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Same data on every plan. Pay for seats and AI runs.</h2>
+      <p class="mt-3 text-slate-600">14-day free trial. No credit card required.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+      <!-- Solo -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-7">
+        <div class="text-sm font-semibold text-slate-500">Solo</div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span class="text-4xl font-bold">₹2,499</span><span class="text-slate-500 text-sm">/month</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Best for individual analysts</p>
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> All NSE + BSE companies</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> 100 agent runs / month</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> 10 doc uploads / mo</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> PDF / XLSX export</li>
+          <li class="flex gap-2 text-slate-400"><i data-lucide="minus" class="h-4 w-4 mt-0.5"></i> API access</li>
+        </ul>
+        <a href="#" class="mt-7 inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-white py-2.5 text-sm font-semibold hover:bg-slate-50">Start trial</a>
+      </div>
+      <!-- Team (highlight) -->
+      <div class="relative rounded-2xl bg-slate-900 text-white p-7 ring-2 ring-indigo-500">
+        <span class="absolute -top-3 left-7 inline-flex items-center rounded-full bg-indigo-500 px-3 py-1 text-[11px] font-semibold">Most popular</span>
+        <div class="text-sm font-semibold text-indigo-300">Team</div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span class="text-4xl font-bold">₹9,999</span><span class="text-slate-400 text-sm">/month · 5 seats</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-2">For boutique funds & research desks</p>
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-indigo-400 mt-0.5"></i> All NSE + BSE companies</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-indigo-400 mt-0.5"></i> 1,000 agent runs / month</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-indigo-400 mt-0.5"></i> 100 doc uploads / mo</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-indigo-400 mt-0.5"></i> Read-only API</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-indigo-400 mt-0.5"></i> Priority support</li>
+        </ul>
+        <a href="#" class="mt-7 inline-flex w-full items-center justify-center rounded-md bg-indigo-500 hover:bg-indigo-400 py-2.5 text-sm font-semibold">Start trial</a>
+      </div>
+      <!-- Enterprise -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-7">
+        <div class="text-sm font-semibold text-slate-500">Enterprise</div>
+        <div class="mt-3 flex items-baseline gap-1">
+          <span class="text-4xl font-bold">Custom</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">PMS, AMCs, IB research desks</p>
+        <ul class="mt-6 space-y-3 text-sm">
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> Unlimited agent runs</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> Unlimited doc uploads</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> Full read-write API</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> Named SLA</li>
+          <li class="flex gap-2"><i data-lucide="check" class="h-4 w-4 text-emerald-600 mt-0.5"></i> SSO + audit logs</li>
+        </ul>
+        <a href="#" class="mt-7 inline-flex w-full items-center justify-center rounded-md border border-slate-300 bg-white py-2.5 text-sm font-semibold hover:bg-slate-50">Contact sales</a>
+      </div>
+    </div>
+    <p class="text-center text-xs text-slate-500 mt-6">GST extra for Indian residents. Annual billing available with a 2-month discount.</p>
+  </div>
+</section>
+
+<!-- ──────────────────────── SECURITY (PRD §6.11) ──────────────────────── -->
+<section class="py-20 border-b border-slate-200">
+  <div class="container-x grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Security & lineage</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">Built to be defensible in a compliance review.</h2>
+      <p class="text-slate-600 mb-6">Every gold-view row traces to a silver row, which traces to a raw file path with timestamp and confidence. AI outputs ship with model metadata. No tokens in <code class="bg-slate-100 px-1 rounded text-[12px]">localStorage</code>.</p>
+      <ul class="space-y-3 text-sm">
+        <li class="flex gap-3"><i data-lucide="link-2" class="h-5 w-5 text-indigo-600 flex-shrink-0 mt-0.5"></i><div><b>Data lineage.</b> Every gold row points to silver; every silver row points to raw + ingestion timestamp.</div></li>
+        <li class="flex gap-3"><i data-lucide="clipboard-list" class="h-5 w-5 text-indigo-600 flex-shrink-0 mt-0.5"></i><div><b>Provenance audit log.</b> <code class="bg-slate-100 px-1 rounded text-[12px]">data/ingestion_log.json</code> + DB <code class="bg-slate-100 px-1 rounded text-[12px]">ingestion_log</code> table.</div></li>
+        <li class="flex gap-3"><i data-lucide="cpu" class="h-5 w-5 text-indigo-600 flex-shrink-0 mt-0.5"></i><div><b>AI metadata.</b> All AI-generated fields include <code class="bg-slate-100 px-1 rounded text-[12px]">confidence</code>, <code class="bg-slate-100 px-1 rounded text-[12px]">model_version</code>, <code class="bg-slate-100 px-1 rounded text-[12px]">generated_at</code>.</div></li>
+        <li class="flex gap-3"><i data-lucide="lock" class="h-5 w-5 text-indigo-600 flex-shrink-0 mt-0.5"></i><div><b>SEBI disclaimer.</b> Research workspace only. Not an advisor. No recommendations. No execution.</div></li>
+      </ul>
+    </div>
+    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 font-mono text-xs leading-relaxed text-slate-700 overflow-auto">
+<pre>{
+  "symbol":        "RELIANCE",
+  "period":        "Q4FY25",
+  "total_revenue": 2435800000000,        <span class="text-slate-400">// DECIMAL, in paise</span>
+  "source":        "yfinance",
+  "raw_file":      "data/raw/yfinance/financials/Q4FY25/RELIANCE.json",
+  "confidence":    "high",
+  "ingested_at":   "2026-05-15T03:14:00Z",
+  "ai_summary": {
+    "text":          "Q4 revenue +9.2% YoY...",
+    "model_version": "claude-opus-4-7",
+    "confidence":    0.91,
+    "generated_at":  "2026-05-15T03:18:42Z",
+    "sources":       ["silver_financials#41892", "silver_concalls#1284"]
+  }
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── SOCIAL PROOF (PRD §6.12) ──────────────────────── -->
+<section class="py-20 bg-slate-50 border-b border-slate-200">
+  <div class="container-x">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">Trusted by</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Used by analysts at PMS funds, family offices, and IB desks.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-white border border-slate-200 p-6">
+        <i data-lucide="quote" class="h-6 w-6 text-indigo-300 mb-3"></i>
+        <p class="text-sm text-slate-700 leading-relaxed">"Cut my pre-earnings prep from 3 hours to 20 minutes. The cited-sources guarantee is what got it past our compliance team."</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="h-9 w-9 rounded-full bg-gradient-to-br from-indigo-400 to-emerald-400"></div>
+          <div>
+            <div class="text-sm font-semibold">— Beta user</div>
+            <div class="text-xs text-slate-500">PMS analyst, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6">
+        <i data-lucide="quote" class="h-6 w-6 text-indigo-300 mb-3"></i>
+        <p class="text-sm text-slate-700 leading-relaxed">"15-year management credibility trends are something nobody else has. Used it to spot a governance deterioration before the headlines."</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="h-9 w-9 rounded-full bg-gradient-to-br from-amber-400 to-rose-400"></div>
+          <div>
+            <div class="text-sm font-semibold">— Beta user</div>
+            <div class="text-xs text-slate-500">Family office PM</div>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-6">
+        <i data-lucide="quote" class="h-6 w-6 text-indigo-300 mb-3"></i>
+        <p class="text-sm text-slate-700 leading-relaxed">"The Bronze/Silver/Gold pipeline means I can re-parse a fix without re-downloading 60 quarters. Massive time saver."</p>
+        <div class="mt-5 flex items-center gap-3">
+          <div class="h-9 w-9 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500"></div>
+          <div>
+            <div class="text-sm font-semibold">— Beta user</div>
+            <div class="text-xs text-slate-500">Quant researcher</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── FAQ (PRD §6.13) ──────────────────────── -->
+<section class="py-20 border-b border-slate-200">
+  <div class="container-x max-w-3xl">
+    <div class="text-center mb-10">
+      <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color:var(--brand)">FAQ</p>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Questions, answered.</h2>
+    </div>
+    <div class="space-y-3" id="faq"></div>
+  </div>
+</section>
+
+<!-- ──────────────────────── FINAL CTA (PRD §6.14) ──────────────────────── -->
+<section class="py-20" style="background:linear-gradient(135deg,#1e1b4b 0%,#4f46e5 100%)">
+  <div class="container-x text-center text-white">
+    <h2 class="text-4xl sm:text-5xl font-bold tracking-tight">Stop collecting data. Start forming a view.</h2>
+    <p class="mt-4 text-indigo-100 max-w-xl mx-auto">14 days. Every feature. Every agent. No credit card.</p>
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="#" class="inline-flex items-center gap-2 rounded-md bg-white text-indigo-700 px-6 py-3 text-sm font-semibold hover:bg-indigo-50">
+        Start free 14-day trial <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+      <a href="#" class="inline-flex items-center gap-2 rounded-md border border-white/30 px-6 py-3 text-sm font-semibold hover:bg-white/10">
+        <i data-lucide="calendar" class="h-4 w-4"></i> Talk to founder
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────── FOOTER (PRD §6.15) ──────────────────────── -->
+<footer class="bg-slate-900 text-slate-400 py-14">
+  <div class="container-x">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+      <div class="col-span-2">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg" style="background:var(--brand)">
+            <i data-lucide="bar-chart-2" class="h-4 w-4 text-white"></i>
+          </span>
+          <span class="text-sm font-bold text-white">InvestIQ</span>
+        </div>
+        <p class="text-xs leading-relaxed max-w-xs">AI-powered equity research workspace for NSE & BSE. Made in Bengaluru.</p>
+        <p class="text-[10px] mt-4 leading-relaxed">InvestIQ is not a SEBI-registered investment advisor. Nothing on this site constitutes investment advice. Consult a SEBI-registered advisor before making investment decisions.</p>
+      </div>
+      <div>
+        <div class="text-white text-xs font-semibold mb-3 uppercase tracking-wider">Product</div>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:text-white">Features</a></li>
+          <li><a href="#" class="hover:text-white">Pricing</a></li>
+          <li><a href="#" class="hover:text-white">Changelog</a></li>
+          <li><a href="#" class="hover:text-white">Roadmap</a></li>
+          <li><a href="#" class="hover:text-white">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white text-xs font-semibold mb-3 uppercase tracking-wider">Resources</div>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:text-white">Docs</a></li>
+          <li><a href="#" class="hover:text-white">API</a></li>
+          <li><a href="#" class="hover:text-white">Blog</a></li>
+          <li><a href="#" class="hover:text-white">Data sources</a></li>
+          <li><a href="#" class="hover:text-white">Methodology</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white text-xs font-semibold mb-3 uppercase tracking-wider">Legal</div>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#" class="hover:text-white">Terms</a></li>
+          <li><a href="#" class="hover:text-white">Privacy</a></li>
+          <li><a href="#" class="hover:text-white">SEBI disclaimer</a></li>
+          <li><a href="#" class="hover:text-white">DPDP Act</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <span>© 2026 InvestIQ. All rights reserved.</span>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-white"><i data-lucide="twitter" class="h-4 w-4"></i></a>
+        <a href="#" class="hover:text-white"><i data-lucide="linkedin" class="h-4 w-4"></i></a>
+        <a href="#" class="hover:text-white"><i data-lucide="github" class="h-4 w-4"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────────────── JS ─────────────────────────────── -->
+<script>
+  // ── Feature catalog content ──
+  const FEATURES = {
+    dashboard: {
+      icon: 'layout-dashboard',
+      title: 'Dashboard',
+      pitch: "An analyst's home screen. Coverage stats, leaderboards, news pulse, and quick-access agent shortcuts.",
+      bullets: [
+        'Companies-tracked, last-ingestion, latest-concall stat tiles',
+        '"Top by Revenue" leaderboard linked to Market Data',
+        'Recent news strip — last 30 days, symbol-tagged',
+        'Personalised greeting + role-aware shortcuts',
+      ],
+    },
+    companies: {
+      icon: 'building-2',
+      title: 'Companies',
+      pitch: 'Manage your equity research coverage universe.',
+      bullets: [
+        'Searchable, filterable table of every covered company',
+        'Add by ticker — pipeline auto-detects BSE scrip code',
+        'Per-company page: financials, concalls, governance, shareholding, AI outputs',
+        'Sector + exchange + currency metadata',
+      ],
+    },
+    market: {
+      icon: 'database',
+      title: 'Market Data',
+      pitch: 'Cross-universe market view: leaderboards, macro, and curated news.',
+      bullets: [
+        'Leaderboard tab — rank by revenue, net income, EPS, FCF, total assets',
+        'Macro tab — CPI, IIP, GDP, repo, forex, fuel (auto-refreshed)',
+        'News tab — last 30 days, symbol-tagged, daily partitions',
+        'Powered by gold_latest_financials + gold_recent_news',
+      ],
+    },
+    concalls: {
+      icon: 'phone-call',
+      title: 'Concall Library',
+      pitch: 'Every earnings call PDF, indexed and downloadable.',
+      bullets: [
+        '60 calls per company (back to FY11)',
+        'Per-call: PDF download, page count, ingestion provenance',
+        'Auto-discovered via run_concalls_bse_nse + discover_concall_index',
+        'Trigger Pre-Call Pack agent from any call',
+      ],
+    },
+    financials: {
+      icon: 'trending-up',
+      title: 'Financials',
+      pitch: 'Structured P&L, balance sheet, and cashflow with deep history.',
+      bullets: [
+        '60 quarters via yfinance + BSE XBRL hybrid pipeline',
+        '15 annual snapshots via yfinance + Screener + BSE annual reports',
+        'Quarterly / annual / TTM toggle, sparklines, CSV export',
+        'Every figure carries source + confidence flag',
+      ],
+    },
+    fundamentals: {
+      icon: 'table-properties',
+      title: 'Fundamentals',
+      pitch: 'Computed ratios + structured signals, never in the frontend.',
+      bullets: [
+        'ROCE, ROE, debt/equity, interest coverage, FCF yield, …',
+        'All ratios computed in compute_company_ratios.py (gold layer)',
+        'Quartile/decile sector ranks',
+        'YoY and QoQ deltas with score_trend flags',
+      ],
+    },
+    unit: {
+      icon: 'network',
+      title: 'Unit Economics',
+      pitch: 'Per-sector operating metrics and unit economics modelling.',
+      bullets: [
+        'Multi-sector unit economics (per Plan 10)',
+        'Cost-per-unit, revenue-per-unit, contribution margin',
+        'Powered by process_unit_economics + process_operating_metrics',
+        'Sector-comparable trend lines',
+      ],
+    },
+    transcripts: {
+      icon: 'file-text',
+      title: 'Transcripts',
+      pitch: 'Full-text concall transcripts, searchable across the library.',
+      bullets: [
+        'Cross-library full-text search',
+        'Speaker-tagged where source PDF allows',
+        'Highlight + bookmark + copy citation',
+        'Direct jump from any agent output that cites a transcript',
+      ],
+    },
+    questions: {
+      icon: 'help-circle',
+      title: 'Question Engine',
+      pitch: 'Natural-language Q&A across financials, concalls, news, governance.',
+      bullets: [
+        'Auto-routes to the right data source per question',
+        'Every answer cites source row(s) — never opinionated',
+        'Threaded follow-ups within a session',
+        'Backed by app/questions + agent-runtime db_context tool',
+      ],
+    },
+    summaries: {
+      icon: 'message-square',
+      title: 'Call Summaries',
+      pitch: 'AI-generated 5-bullet summary per earnings call.',
+      bullets: [
+        'Generated by earnings_intelligence agent',
+        'Guidance · capex · demand · margin drivers · red flags',
+        'Includes confidence, model_version, generated_at',
+        'Diff against prior-quarter call automatically',
+      ],
+    },
+    reports: {
+      icon: 'file-bar-chart',
+      title: 'Research Reports',
+      pitch: 'Long-form, multi-page AI research notes — exportable as PDF.',
+      bullets: [
+        'Generated by report_generator agent',
+        'Thesis · drivers · risks · valuation framing · peers',
+        'Always cites underlying silver/gold rows',
+        'Custom templates per team',
+      ],
+    },
+    ingestion: {
+      icon: 'upload',
+      title: 'Document Upload',
+      pitch: 'Bring-your-own annual reports, broker notes, internal memos.',
+      bullets: [
+        'PDF, DOCX, XLSX accepted',
+        'Parsed via extract_pdf_text / extract_pdf_llm / extract_html_text',
+        'Indexed into the same Q&A engine',
+        'Per-document audit log + retention controls',
+      ],
+    },
+    health: {
+      icon: 'shield-alert',
+      title: 'Data Health',
+      pitch: 'Operator-grade pipeline status — coverage, freshness, dead-letters.',
+      bullets: [
+        'Per-source freshness (last successful ingestion)',
+        'Per-symbol coverage matrix per dataset',
+        'Failed-ingestion DLQ with retry controls (stage-aware)',
+        'Confidence-flag distribution across silver rows',
+      ],
+    },
+  };
+
+  function renderFeature(key) {
+    const f = FEATURES[key];
+    const panel = document.getElementById('feat-panel');
+    panel.innerHTML = `
+      <div class="flex items-start justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50">
+            <i data-lucide="${f.icon}" class="h-5 w-5" style="color:var(--brand)"></i>
+          </span>
+          <div>
+            <div class="text-xs text-slate-400 uppercase tracking-widest">Feature</div>
+            <div class="text-2xl font-bold">${f.title}</div>
+          </div>
+        </div>
+        <a href="#" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold rounded-md px-3 py-1.5 text-white" style="background:var(--brand)">
+          Try it <i data-lucide="arrow-right" class="h-3 w-3"></i>
+        </a>
+      </div>
+      <p class="text-base text-slate-700 leading-relaxed mb-6">${f.pitch}</p>
+      <ul class="space-y-3 mb-6">
+        ${f.bullets.map(b => `<li class="flex gap-3 text-sm text-slate-700"><i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-600 flex-shrink-0 mt-0.5"></i><span>${b}</span></li>`).join('')}
+      </ul>
+      <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 h-44 flex items-center justify-center text-xs text-slate-400">
+        <span class="flex items-center gap-2"><i data-lucide="image" class="h-4 w-4"></i> Screenshot placeholder · ${f.title}</span>
+      </div>
+    `;
+    document.querySelectorAll('.feat-tab').forEach(b => b.classList.remove('tab-active'));
+    document.querySelector(`.feat-tab[data-tab="${key}"]`)?.classList.add('tab-active');
+    lucide.createIcons();
+  }
+  document.querySelectorAll('.feat-tab').forEach(btn => {
+    btn.addEventListener('click', () => renderFeature(btn.dataset.tab));
+  });
+
+  // ── AI Agents grid ──
+  const AGENTS = [
+    { name: 'Company Deep Research', icon: 'search', desc: 'Multi-page deep-dive on a single company with cited sources.' },
+    { name: 'Competitor Analysis', icon: 'users', desc: 'Side-by-side fundamentals + qualitative comparison of N peers.' },
+    { name: 'Earnings Intelligence', icon: 'sparkles', desc: '5-bullet post-earnings summary + variance commentary.' },
+    { name: 'Financial Health Screener', icon: 'activity', desc: 'Ranks universe on solvency, liquidity, profitability, FCF.' },
+    { name: 'Industry Analysis', icon: 'briefcase', desc: 'Sector dynamics, demand, regulatory tailwinds.' },
+    { name: 'Management Credibility', icon: 'shield-check', desc: 'Quarterly score with trend — rising, flat, or falling.' },
+    { name: 'Mental Model Scorecard', icon: 'brain', desc: 'Scores company against Munger / Lynch mental models.' },
+    { name: 'News Sentiment', icon: 'newspaper', desc: 'Symbol-tagged news sentiment time series.' },
+    { name: 'Pre-Call Pack', icon: 'phone-call', desc: 'Pre-earnings briefing: KPIs, prior commitments, peer prints.' },
+    { name: 'Report Generator', icon: 'file-bar-chart', desc: 'Long-form investment memo PDF generator.' },
+    { name: 'Segment Analysis', icon: 'pie-chart', desc: 'Segment-level revenue & margin decomposition.' },
+  ];
+  document.getElementById('agent-grid').innerHTML = AGENTS.map(a => `
+    <div class="rounded-2xl border border-slate-200 p-6 card-hover">
+      <div class="flex items-start justify-between mb-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50">
+          <i data-lucide="${a.icon}" class="h-5 w-5" style="color:var(--brand)"></i>
+        </span>
+        <span class="inline-flex items-center text-[10px] font-mono text-slate-400 bg-slate-50 border border-slate-200 px-1.5 py-0.5 rounded">LangGraph</span>
+      </div>
+      <div class="font-semibold text-base">${a.name}</div>
+      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${a.desc}</p>
+    </div>
+  `).join('');
+
+  // ── FAQ ──
+  const FAQS = [
+    ['Which companies does InvestIQ cover?', 'All NSE-listed and BSE-listed equity scrips with at least one filing in the last 5 years (~2,500+ today, growing).'],
+    ['Where does the data come from?', 'Public filings (NSE corporate filings, BSE EFTS / XBRL), yfinance, Screener, MOSPI, IBEF, and licensed news feeds. Full source list in Docs.'],
+    ['How fresh is the data?', 'Quarterly results: within 24h of filing. Announcements: same-day. News: hourly. Macro: weekly.'],
+    ['Can I trust AI-generated outputs?', 'Every AI output includes a confidence score, model version, timestamp, and traceable source rows. Missing data is never guessed.'],
+    ['Is InvestIQ a stock recommendation service?', 'No. We are not SEBI-registered investment advisors. InvestIQ is a research data workspace — not advisory, not execution.'],
+    ['Can I upload my own documents?', 'Yes — annual reports, broker reports, internal notes. Document Upload parses and indexes them for the Q&A engine.'],
+    ['Do you offer an API?', 'Yes, on Team and Enterprise tiers. Read-only on Team; full read-write on Enterprise.'],
+    ['How is my data secured?', 'All PII encrypted at rest. Auth tokens never stored in localStorage. SOC2 Type-II in progress.'],
+  ];
+  document.getElementById('faq').innerHTML = FAQS.map(([q, a]) => `
+    <details class="group rounded-xl border border-slate-200 bg-white">
+      <summary class="flex items-center justify-between px-5 py-4">
+        <span class="text-sm font-semibold text-slate-900">${q}</span>
+        <i data-lucide="chevron-down" class="chev h-4 w-4 text-slate-500"></i>
+      </summary>
+      <div class="px-5 pb-5 -mt-1 text-sm text-slate-600 leading-relaxed">${a}</div>
+    </details>
+  `).join('');
+
+  // ── boot ──
+  lucide.createIcons();
+  renderFeature('dashboard');
+</script>
+</body>
+</html>
